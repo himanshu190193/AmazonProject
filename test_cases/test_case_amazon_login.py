@@ -21,6 +21,14 @@ class Test_01_AmazonLogin:
         self.logger.info("********logs-title-verification****")
         self.driver = setup
         self.driver.get(self.url)
+        wait = WebDriverWait(self.driver, 20)
+
+        continue_button = wait.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, "//button[normalize-space()='Continue shopping'] | //input[@value='Continue shopping']")
+            )
+        )
+        continue_button.click()
 
         wait = WebDriverWait(self.driver, 10)
         exp_title = "Online Shopping site in India: Shop Online for Mobiles, Books, Watches, Shoes and More - Amazon.in"
@@ -38,6 +46,13 @@ class Test_01_AmazonLogin:
         self.driver = setup
         self.driver.implicitly_wait(10)
         self.driver.get(self.url)
+        wait = WebDriverWait(self.driver, 20)
+        continue_button = wait.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, "//button[normalize-space()='Continue shopping'] | //input[@value='Continue shopping']")
+            )
+        )
+        continue_button.click()
 
         self.lp = Login_Amazon(self.driver)
         self.lp.click_login()
